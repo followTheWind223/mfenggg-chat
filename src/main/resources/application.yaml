@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/mfenggg-chat?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  application:
+    name: Deepseek
+  ai:
+    deepseek:
+      api-key: sk-0575441f12004826be18ca3f4cd48ed3
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.7
+server:
+  servlet:
+    encoding:
+      charset: utf-8
+      force: true
+      enabled: true
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: debug
+    com.mfenggg.deepseek: debug
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
